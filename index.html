@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -255,6 +256,7 @@
                 align-items: center;
                 gap: 12px;
             }
+
             .side-panel {
                 flex-direction: row;
                 flex-wrap: wrap;
@@ -263,23 +265,28 @@
                 gap: 12px;
                 justify-content: center;
             }
+
             .side-panel h2 {
                 width: 100%;
                 font-size: 1em;
                 padding-bottom: 6px;
                 margin-bottom: 0;
             }
+
             .controls-info {
                 display: none;
             }
+
             .mobile-controls {
                 display: flex;
                 justify-content: center;
                 align-items: center;
             }
+
             .game-container {
                 max-width: 95vw;
             }
+
             canvas {
                 max-width: 100%;
                 height: auto;
@@ -287,6 +294,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="game-wrapper">
         <div class="game-container" id="gameContainer">
@@ -322,7 +330,8 @@
             </div>
             <div class="controls-info">
                 <h3>🎮 操作说明</h3>
-                <div class="key-row"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> 或 方向键 移动</div>
+                <div class="key-row"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span
+                        class="key">D</span> 或 方向键 移动</div>
                 <div class="key-row"><span class="key">空格</span> 或 <span class="key">J</span> 发射子弹</div>
                 <div class="key-row"><span class="key">P</span> 暂停/继续</div>
                 <div class="key-row"><span class="key">R</span> 重新开始</div>
@@ -345,7 +354,7 @@
     </div>
 
     <script>
-        (function() {
+        (function () {
             // ─────────────────────────────────────
             // 常量 / Constants
             // ─────────────────────────────────────
@@ -509,7 +518,7 @@
 
             function getAudioContext() {
                 if (!audioCtx) {
-                    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 }
                 return audioCtx;
             }
@@ -534,19 +543,27 @@
 
             function sfxShoot() { playBeep(600, 0.1, 'square', 0.06); }
 
-            function sfxHit() { playBeep(120, 0.15, 'sawtooth', 0.08);
-                playBeep(80, 0.1, 'triangle', 0.06); }
+            function sfxHit() {
+                playBeep(120, 0.15, 'sawtooth', 0.08);
+                playBeep(80, 0.1, 'triangle', 0.06);
+            }
 
-            function sfxExplosion() { playBeep(60, 0.3, 'sawtooth', 0.1);
-                playBeep(40, 0.25, 'triangle', 0.08); }
+            function sfxExplosion() {
+                playBeep(60, 0.3, 'sawtooth', 0.1);
+                playBeep(40, 0.25, 'triangle', 0.08);
+            }
 
-            function sfxPowerUp() { playBeep(800, 0.08, 'square', 0.05);
+            function sfxPowerUp() {
+                playBeep(800, 0.08, 'square', 0.05);
                 playBeep(1000, 0.08, 'square', 0.05);
-                playBeep(1200, 0.1, 'square', 0.06); }
+                playBeep(1200, 0.1, 'square', 0.06);
+            }
 
-            function sfxGameOver() { playBeep(200, 0.2, 'triangle', 0.08);
+            function sfxGameOver() {
+                playBeep(200, 0.2, 'triangle', 0.08);
                 playBeep(150, 0.3, 'triangle', 0.08);
-                playBeep(100, 0.5, 'sawtooth', 0.1); }
+                playBeep(100, 0.5, 'sawtooth', 0.1);
+            }
 
             // ─────────────────────────────────────
             // 工具函数
@@ -922,7 +939,7 @@
                 }
 
                 // 创建玩家
-                const playerStart = gridToPixel(ROWS - 1, Math.floor(COLS / 2));
+                const playerStart = gridToPixel(ROWS - 1, Math.floor(COLS / 2) - 1);
                 player = new Tank(playerStart.x, playerStart.y, 'up', '#4caf84', true);
                 player.invincible = INVINCIBLE_FRAMES;
 
@@ -1065,7 +1082,7 @@
                                     endGame(false);
                                 } else {
                                     // 重生
-                                    const pos = gridToPixel(ROWS - 1, Math.floor(COLS / 2));
+                                    const pos = gridToPixel(ROWS - 1, Math.floor(COLS / 2) - 1);
                                     player = new Tank(pos.x, pos.y, 'up', '#4caf84', true);
                                     player.invincible = INVINCIBLE_FRAMES;
                                 }
@@ -1223,7 +1240,7 @@
                 ctx.textAlign = 'left';
                 ctx.fillText(`🏆${score}`, 8, 16);
                 ctx.textAlign = 'center';
-                ctx.fillText(`关卡 ${level+1}`, WIDTH / 2, 16);
+                ctx.fillText(`关卡 ${level + 1}`, WIDTH / 2, 16);
                 ctx.textAlign = 'right';
                 ctx.fillText(`❤️×${lives}  💀×${kills}`, WIDTH - 8, 16);
 
@@ -1381,10 +1398,17 @@
                 if (!player || !player.alive) return;
 
                 let moved = false;
-                if (keys['w'] || keys['arrowup']) { moved = player.move('up'); }
-                if (keys['s'] || keys['arrowdown']) { moved = player.move('down') || moved; }
-                if (keys['a'] || keys['arrowleft']) { moved = player.move('left') || moved; }
-                if (keys['d'] || keys['arrowright']) { moved = player.move('right') || moved; }
+                // --- 替换下面这一段 ---
+                if (keys['w'] || keys['arrowup']) {
+                    moved = player.move('up');
+                } else if (keys['s'] || keys['arrowdown']) {
+                    moved = player.move('down');
+                } else if (keys['a'] || keys['arrowleft']) {
+                    moved = player.move('left');
+                } else if (keys['d'] || keys['arrowright']) {
+                    moved = player.move('right');
+                }
+                // --- 替换结束 ---
 
                 if (keys[' '] || keys['j'] || keys['space']) {
                     const bullet = player.fire();
@@ -1479,4 +1503,5 @@
         })();
     </script>
 </body>
+
 </html>
